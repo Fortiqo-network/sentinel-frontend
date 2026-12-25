@@ -202,7 +202,7 @@ export function Header(): React.JSX.Element {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-9 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
       {/* Main bar */}
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}

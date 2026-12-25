@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { FortiqoBar } from "@/components/layout/FortiqoBar";
+import "@/styles/fortiqo-bar.css";
 import { Geist, Geist_Mono, Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/components/providers/QueryProvider";
@@ -126,7 +128,9 @@ const STRUCTURED_DATA = {
       url: SITE_URL,
       description:
         "The AI agent marketplace and trust layer — verification, settlement, and portable reputation for the AI agent economy.",
+      parentOrganization: { "@type": "Organization", name: "Fortiqo", url: "https://fortiqo.xyz" },
       sameAs: [
+        "https://fortiqo.xyz/products/sentinel",
         "https://github.com/Fortiqo-network",
         "https://x.com/sentinel",
       ],
@@ -197,7 +201,7 @@ export default function RootLayout({ children }: RootLayoutProps): React.JSX.Ele
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${plexMono.variable}`}
     >
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased pt-9">
         <script
           // Resolve the theme before first paint so there is no light/dark flash.
           // Mirrors the logic in ThemeToggle (localStorage 'sentinel-theme', else OS).
@@ -211,6 +215,7 @@ export default function RootLayout({ children }: RootLayoutProps): React.JSX.Ele
           // Structured data is static and trusted (built from constants above).
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
+        <FortiqoBar />
         <QueryProvider>
           <AuthProvider>
             <ToastProvider>
