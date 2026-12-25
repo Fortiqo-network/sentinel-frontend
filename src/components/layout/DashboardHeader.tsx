@@ -315,7 +315,7 @@ export function DashboardHeader(): React.JSX.Element {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-porcelain/10 dark:bg-ink-900/80">
+    <header className="sticky top-9 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-porcelain/10 dark:bg-ink-900/80">
       <div className="flex h-14 items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-1">
           <button
